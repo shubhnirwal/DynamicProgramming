@@ -1,0 +1,53 @@
+there are two different ways by which we define a Dp Code..
+
+First one is top down approach (Memoization)
+Second one is Bottom up approach (tabulation)
+
+Top-down vs Bottom-Up Which is easier to Write and Why ?
+
+Top Down (Memoization) is "almost" always easier to write, especially as problem gets more complex.
+
+Why top down (Memoization) is easier ?
+ans: 1. It mirrors how you think: once you figure it out the recurrence relation, you just write it as 
+the recursive function and add two lines, one to check if the answer is already cached and one to save it 
+before returning. 
+2. No loop order headaches: In Bottom Up (Tabulation), you have to carefully figure it out the exact order 
+for your for loops so that every sub problem is already computed before a larger state needed it. For 1D problem, 
+that easy, but for interval Dp, tree Dp, or bitmask Dp, getting a loop order right can be a major headache, 
+Top down lets the recursion call stack handle dependency order automatically. 
+3. Skips useless states: Top-down only visits the states that are actually reachable from your starting input, 
+. Bottom up blindly fills every single cell in the table, even if half of them never needed. 
+
+VERY IMPORTANT --> Why bottom up (Tabulation) still matters.
+
+Even though the Top-down (Memoization) is easier to write, bottom up has three practical advantages that matter
+when constraints are tight. 
+
+1. No stack overflow: If the recursion depth hits 10^5 or more, Top down can crash the call stack. Bottom up
+uses simpler loops, so stack depth is never the issue.
+2. Faster Runtime: Iterative loops avoid function-call overhead, giving bottom up a better constant factor 
+under strict time limits.
+3. Easy Space optimization: Shrinking a 2D table dp[N][M], down to a 1D rolling array dp[M] is starightforward 
+with bottom up loops, whereas Top Down usually forces you to keep the full table in memory.
+
+VERY IMPORTANT --> A solid workflow is to always design in top-down first to nail the state, and transition,
+and only convert to Bottom-Up if you need to optimize the memory or avoid recursion limits. 
+
+I want to write a Code, that has better Time and Space Complexity, What technique (Bottom Up) or (Top Down)
+to use ?
+
+Solution: Use Bottom up (Tabulation), if your goal is the best posible time and space complexity. 
+
+WHY bottom up (tabulation) wins on space ?
+Solution: 1. No Recursion Call Stacks: Top down uses extra memory on the call stack for every recursive call, 
+which adds space overhead and risks a stack overflow on deep inputs. Bottom up uses simpler loops, avoiding 
+stack overhead completely.
+
+2. Easy space optimization: Because bottom up computes state in fixed order, you can drop entire dimensions
+of your dp table: Shrinking O(n^2) space down to O(n) or O(n) down to O(1), by keeping only the most recent states,
+needed for the next calculation. 
+
+WHY Bottom up (Tabulation) wins on time ?
+Solution: 
+1. 
+
