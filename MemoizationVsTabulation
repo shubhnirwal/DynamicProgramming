@@ -49,5 +49,9 @@ needed for the next calculation.
 
 WHY Bottom up (Tabulation) wins on time ?
 Solution: 
-1. 
+1. Lower Constant factor: Asympototicaly, Top down and bottom up usually have the same exact Big O time 
+complexity. In practise, Bottom up runs faster because it avoids recursive function call overhead, and iterates 
+sequentilly through memory, which is much friendlier to the CPU cache .
+2. The One Exception: If a problem has huge state space where most states are never actually reached, Top-Down
+Can be faster because it only computes the subproblems it needs instead of filling the entire table.
 
