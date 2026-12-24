@@ -1,0 +1,51 @@
+Dynamic Programming --> Dynamic Programming is an optimization technique for solving complex problems by 
+breaking them into simpler subproblems, "solving each subproblem only once", and storing its result, so you
+have to never have to recompute it.
+
+At its Core, Dynamic Programming is just "smart Recursion", instead of repeating the same work over and over,
+you remember past answers and resuse them. 
+
+We have the recursion tree of F(4). 
+
+Now we have the recursion tree of F(4).
+
+                          F(4)
+                        /     \
+                      F(3)    F(2)
+                     /   \    /  \
+                    F(2) F(1) F(1) F(0)
+                  /   \
+                F(1)  F(0)
+
+Look at the recursion tree for F(4) above. Even for tiny input like 4, F(2) is calculated twice and F(1) is
+calculated three times.
+Very Important --> For F(50), this redundant work explodes into billions of repeated calls (O(2^n)). 
+By saying the result of each F(k), the first time you compute it, the time complexity drops to linear, 
+that is O(n).
+
+VERY IMPORTANT --> The 2 rules for using Dynamic Programming 
+
+A problem can be solved with dynamic Programming if it has "BOTH" of these properties.
+
+1. Overlapping subproblems --> The same smaller subproblems shown up repeatedly (like F(2) appearing 
+both sides of the tree). 
+If subproblems are completely unique, Dynamic Programming wont help, Then we use standard Divide and Conquer
+(like merge Sort)
+
+2. Optimal Substructure --> The optimal answer to the big problem can be built directly from the optimal 
+answers to its smaller subproblems. 
+Eg: F(n) = F(n-1) + F(n-2)
+
+Very Important --> Two ways to write a Dynamic Programming Code
+
+Once you Spot a DP Problem, you can implement it in two ways.
+
+1. Approach --> Top down (Memoization) 
+
+How it works --> start from the main problem, and recurse down, caching results in an array or hash map.
+Style --> Recursive 
+Pros --> Easier to write, Only computes states that are actually needed. 
+
+
+
+                
