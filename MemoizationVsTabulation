@@ -55,3 +55,27 @@ sequentilly through memory, which is much friendlier to the CPU cache .
 2. The One Exception: If a problem has huge state space where most states are never actually reached, Top-Down
 Can be faster because it only computes the subproblems it needs instead of filling the entire table.
 
+Example: O(1) space with bottom up.
+In fibonacci, dp[i] only ever depends on the previous two values, (dp[i-1] and dp[i-2]). 
+With bottom-up (Tabulation) you can throw away the array entirely and drop space complexity from O(N) to
+O(1). 
+
+C++ code after throwing away O(n) to O(1) -->
+//that is removing the Dp array
+
+Code:
+
+int fibOptimized(int n)
+{
+if(n<=1) return n;
+int prev2=0, prev1=1;
+for(int i=2;i<=n;i++)
+{
+int curr=prev1+prev2;
+prev2=prev1;
+prev1=curr;
+}
+return prev1;
+}
+
+
