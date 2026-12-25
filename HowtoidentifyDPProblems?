@@ -1,0 +1,40 @@
+How to identify a DP problem ?
+Solution: We can spot a Dynamic Programming problem quickly by checking three things: what the problem asks for,
+whether greedy fails and input constraints.
+
+1. The three classic question types:
+Almost every Dynamic Programming problem asks you to find one of these. 
+
+1. optimization: "find the maximum or minimum", (eg: minimum cost to reach the end, max profit, longest sequence).
+2. Counting: "How many ways can you" (often asks for the answer modulo 10^9 + 7.
+3. Feasibility: "Is it possible to" (eg: can you partition the array into two equal sums ?.
+
+2. The choices test (DP vs Greedy):
+Ask Yourself: At each step, Do I have to make a choice, (like take vs skip, or go right vs down). ?
+
+1. If picking the locally best option right now ALWAYS leads to the global best answer, its GREEDY.
+2. If a locally best choice can trap you later - meaning future decisions depends on the past decisions - 
+Its Dynamic Programming.
+
+Quick sanity check: Try to break your greedy idea with a small 3-element counter example. If we can break in
+10 seconds, switch to Dynamic Programming (DP). 
+
+3. Input Constraints (The dead giveaway).
+
+In competitive programming and coding Interviews, the constraints on N, often tell us the exact DP Complexity expected.
+
+Contraint vs Likely approach.
+
+Constraint              Likely Approach
+
+N<=20                    Bitmask DP (O(2^N*N)) or Backtracking
+N<=500                   Interval DP or 3D DP (O(N^3)) 
+N<=5000                  2D DP like knapsack or LCS (O(N^2)) 
+N<=10^5                  1D DP, Tree Dp, or Dp + binary search O(N) or O(N log N).
+N>=10^9                  usually not standard DP( think Math, Binary search, or digit Dp, if counting numbers upto N).
+
+4. When it is not Dynamic Proogramming. 
+
+1. We need to print all possible solutions. (Eg. return all valid permutations) -> Use backtracking not DP.
+2. Subproblems dont overlap ( Each split creates completely independent pieces ) -> use divide and conquer.
+
